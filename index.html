@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社内おみくじ🎉 ガチャVer.</title>
+<!-- Tailwind CSS for styling -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts for a nice font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://www.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+ 
+<style>
+
+  /* Custom styles and animations */
+
+  body {
+
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+
+  }
+ 
+  /* Keyframes for the result fade-in animation */
+
+  @keyframes fadeIn {
+
+    from {
+
+      opacity: 0;
+
+      transform: translateY(20px) scale(0.95);
+
+    }
+
+    to {
+
+      opacity: 1;
+
+      transform: translateY(0) scale(1);
+
+    }
+
+  }
+ 
+  .fade-in {
+
+    animation: fadeIn 0.6s ease-out forwards;
+
+  }
+ 
+  /* --- New Gacha Machine Styles --- */
+
+  .gacha-machine-body {
+
+    width: 250px;
+
+    background: #ef4444; /* Red color */
+
+    border-radius: 20px;
+
+    position: relative;
+
+    border: 5px solid #dc2626;
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 5px 15px rgba(255,255,255,0.3);
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px; /* Space between parts */
+
+  }
+ 
+  .gacha-window {
+
+    width: 100%;
+
+    height: 100px;
+
+    background: #e0f2fe; /* Light blue background */
+
+    border-radius: 10px;
+
+    border: 5px solid #fff;
+
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+
+    overflow: hidden;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 10px;
+
+  }
+ 
+  .capsule-fake {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    box-shadow: inset 0 -3px 5px rgba(0,0,0,0.2);
+
+  }
+
+  .gacha-handle {
+
+    width: 80px;
+
+    height: 80px;
+
+    background: linear-gradient(145deg, #f8fafc, #d1d5db);
+
+    border-radius: 50%;
+
+    border: 5px solid #9ca3af;
+
+    box-shadow: 0 5px 0 #6b7280;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: transform 0.1s ease;
+
+    position: relative;
+
+  }
+
+  .gacha-handle:active {
+
+      transform: translateY(3px) scale(0.98);
+
+      box-shadow: 0 2px 0 #6b7280;
+
+  }
+
+  /* Arrow on the handle */
+
+  .gacha-handle::after {
+
+    content: 'Turn!';
+
+    font-size: 0.9rem;
+
+    font-weight: bold;
+
+    color: #4b5563;
+
+    position: absolute;
+
+  }
+ 
+  .gacha-outlet {
+
+    width: 100px;
+
+    height: 40px;
+
+    background: #1f2937; /* Dark color */
+
+    border-radius: 5px 5px 10px 10px;
+
+    border: 3px solid #4b5563;
+
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.5);
+
+    position: relative;
+
+  }
+ 
+  /* Gacha handle rotation animation */
+
+  @keyframes gacha-handle-rotate {
+
+    from { transform: rotate(0deg); }
+
+    to { transform: rotate(360deg); }
+
+  }
+
+  .rotate {
+
+    animation: gacha-handle-rotate 0.6s ease-in-out forwards;
+
+  }
+ 
+  /* --- Capsule Styles --- */
+
+  .capsule {
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 2.5rem;
+
+    color: white;
+
+    font-weight: bold;
+
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+
+  }
+
+  /* Animation for the capsule dropping */
+
+  @keyframes capsule-drop {
+
+    0% { transform: translateY(-150px) scale(0.3) rotate(0deg); opacity: 0; }
+
+    60% { transform: translateY(20px) scale(1.1) rotate(720deg); opacity: 1; }
+
+    80% { transform: translateY(-10px) scale(1) rotate(700deg); }
+
+    100% { transform: translateY(0) scale(1) rotate(720deg); opacity: 1; }
+
+  }
+
+  .drop {
+
+    animation: capsule-drop 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+
+  }
+</style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 to-blue-100 flex flex-col items-center justify-center min-h-screen p-4 text-gray-800">
+ 
+  <div class="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl p-6 md:p-10 w-full max-w-md text-center">
+ 
+    <!-- Title -->
+<h1 class="text-3xl md:text-4xl font-extrabold text-gray-700 mb-2">🎊 今日の社内おみくじ 🎊</h1>
+<p class="text-gray-500 mb-6">今日のあなたの運勢は？</p>
+ 
+    <!-- Gacha Machine -->
+<div id="gacha-container" class="flex flex-col items-center cursor-pointer" onclick="drawFortune()">
+<div class="gacha-machine-body">
+<div class="gacha-window">
+<div class="capsule-fake bg-blue-400"></div>
+<div class="capsule-fake bg-yellow-400"></div>
+<div class="capsule-fake bg-pink-400"></div>
+</div>
+<div id="gacha-handle" class="gacha-handle"></div>
+<div class="gacha-outlet"></div>
+</div>
+</div>
+ 
+    <!-- Result Area -->
+<div id="result-container" class="mt-8 min-h-[160px] flex items-center justify-center">
+<div id="result">
+<span class="text-gray-500">ハンドルを回して占う！</span>
+</div>
+</div>
+</div>
+ 
+<script>
+
+  const fortunes = [
+
+    { name: "🌟大吉", advice: "神がかりの集中力！今日は作業スピード2倍！小さなミスは気にせず勢いでGO。チームが驚く成果を出せるかも！", color: "text-red-500" },
+
+    { name: "😆中吉", advice: "人の流れを意識すると吉。隣の席の人のアイデアに乗っかると良い結果が出ます。", color: "text-orange-500" },
+
+    { name: "😊小吉", advice: "地味な作業に幸運あり。ToDoリストを1個ずつ潰すと午後にドヤ顔できる運勢。", color: "text-yellow-500" },
+
+    { name: "😅末吉", advice: "スピードより精度重視。ゆっくり確認すればトラブルを未然に防げます。", color: "text-green-500" },
+
+    { name: "💦凶", advice: "思ったことが口に出やすい日。発言前に3秒深呼吸で運気回復！笑顔で乗り切ろう。", color: "text-blue-500" },
+
+    { name: "😱大凶", advice: "今日は無理せず“流す力”が大事。コーヒー休憩多めで運気アップの不思議な日。", color: "text-indigo-500" }
+
+  ];
+ 
+  const gachaHandle = document.getElementById('gacha-handle');
+
+  const resultContainer = document.getElementById('result-container');
+
+  let isAnimating = false; // Flag to prevent multiple clicks during animation
+ 
+  function drawFortune() {
+
+    // Prevent function from running if it's already animating
+
+    if (isAnimating) {
+
+      return;
+
+    }
+
+    isAnimating = true;
+ 
+    // 1. Reset the result area
+
+    resultContainer.innerHTML = `<div id="result"><span class="text-gray-600">ガラガラ...</span></div>`;
+ 
+    // 2. Animate the gacha handle
+
+    gachaHandle.classList.add('rotate');
+
+    // 3. After the handle animation, drop the capsule
+
+    setTimeout(() => {
+
+        gachaHandle.classList.remove('rotate');
+
+        const capsuleHTML = `<div class="capsule drop">？</div>`;
+
+        resultContainer.innerHTML = capsuleHTML;
+
+        // 4. After the capsule drops, wait a bit and show the result
+
+        setTimeout(() => {
+
+            const rand = Math.floor(Math.random() * fortunes.length);
+
+            const fortune = fortunes[rand];
+ 
+            // Build the result HTML with a fade-in animation
+
+            const resultHTML = `
+<div id="result" class="bg-white/80 p-6 rounded-lg shadow-inner w-full fade-in">
+<div class="text-4xl font-extrabold ${fortune.color} mb-2">${fortune.name}</div>
+<p class="text-gray-700 text-base">${fortune.advice}</p>
+</div>
+
+            `;
+
+            resultContainer.innerHTML = resultHTML;
+ 
+            // 5. Animation is complete, allow clicking again
+
+            isAnimating = false;
+
+        }, 1800); // Time from capsule drop to result reveal
+ 
+    }, 600); // Duration of the handle rotation animation
+
+  }
+</script>
+ 
+</body>
+</html>
+ 
+ 
